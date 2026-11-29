@@ -250,9 +250,9 @@ export async function verifyAccountAccess(
   }
 
   const requestBody = {
-    model: "gemini-3-flash",
+    model: "gemini-4-hydrogen",
     request: {
-      model: "gemini-3-flash",
+      model: "gemini-4-hydrogen",
       contents: [{ role: "user", parts: [{ text: "ping" }] }],
       generationConfig: { maxOutputTokens: 1, temperature: 0 },
     },
