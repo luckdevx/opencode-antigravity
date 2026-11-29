@@ -98,7 +98,13 @@ export function classifyQuotaGroup(modelName: string, displayName?: string): Quo
   if (combined.includes("claude") || combined.includes("gpt")) {
     return "claude";
   }
-  if (combined.includes("gemini-3") || combined.includes("gemini 3") || combined.includes("gemini-2")) {
+  if (
+    combined.includes("gemini-4") ||
+    combined.includes("hydrogen") ||
+    combined.includes("gemini-3") ||
+    combined.includes("gemini 3") ||
+    combined.includes("gemini-2")
+  ) {
     return "gemini";
   }
   return null;

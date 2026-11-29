@@ -7,7 +7,6 @@ import {
   ANTIGRAVITY_PROVIDER_ID,
   type HeaderStyle,
 } from "./constants";
-import { createAutoUpdateCheckerHook } from "./hooks/auto-update-checker";
 import { buildAuthSuccessFromStoredAccount, persistAccountPool } from "./plugin/account-pool";
 import {
   AccountManager,
@@ -217,7 +216,7 @@ export const createAntigravityPlugin =
     }
 
     // Fetch latest Antigravity version from remote API (non-blocking, falls back to hardcoded)
-    await initAntigravityVersion();
+    void initAntigravityVersion().catch(() => {});
 
     // Initialize health tracker for hybrid strategy
     if (config.health_score) {
@@ -250,15 +249,8 @@ export const createAntigravityPlugin =
     // Initialize session recovery hook with full context
     const sessionRecovery = createSessionRecoveryHook({ client, directory }, config);
 
-    const updateChecker = createAutoUpdateCheckerHook(client, directory, {
-      showStartupToast: true,
-      autoUpdate: config.auto_update,
-    });
-
-    // Event handler for session recovery and updates
+    // Event handler for session recovery
     const eventHandler = async (input: { event: { type: string; properties?: unknown } }) => {
-      // Forward to update checker
-      await updateChecker.event(input);
 
       // Track if this is a child session (subagent, background task)
       // This is used to filter toasts based on toast_scope config
