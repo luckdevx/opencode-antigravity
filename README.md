@@ -50,9 +50,9 @@ The quota check shows one progress bar per **shared quota bucket**, so it's simp
 
 ## What You Get
 
-- **Gemini 3.8 / 3.7 / 3.6 / 3.5 Flash, 3.1 Pro** and **Claude Opus 4.6 / Sonnet 4.6** via Google OAuth
+- **Gemini 4 Hydrogen** and **Claude Opus 4.6 / Sonnet 4.6** via Google OAuth
 - **Multi-account support** — add multiple Google accounts, auto-rotates when rate-limited
-- **Thinking models** — extended thinking for Claude and Gemini 3 with configurable budgets
+- **Thinking models** — extended thinking for Claude and Gemini 4 Hydrogen (`low` / `medium` / `high` / `xhigh`)
 - **Google Search grounding** — enable web search for Gemini models (auto or always-on)
 - **Auto-recovery** — handles session errors and tool failures automatically
 - **Plugin compatible** — works alongside other OpenCode plugins (oh-my-opencode, dcp, etc.)
@@ -164,13 +164,7 @@ opencode run "Hello" --model=google/antigravity-claude-opus-4-6-thinking --varia
 
 | Model | Variants | Notes |
 |-------|----------|-------|
-| `antigravity-gemini-3.8-flash` | low, medium, high | **Newest Gemini Flash** — each variant maps to its upstream ID; hub-style UA sent automatically |
-| `antigravity-gemini-3.7-flash` | low, medium, high | Previous Gemini Flash — all variants share one upstream ID, tier via `thinkingLevel` |
-| `antigravity-gemini-3.6-flash` | low, medium, high | Fast Gemini — beats 3.1 Pro on most tasks |
-| `antigravity-gemini-3.5-flash` | low, medium, high | Gemini 3.5 Flash with thinking |
-| `antigravity-gemini-3-pro` | low, high | Gemini 3 Pro with thinking |
-| `antigravity-gemini-3.1-pro` | low, high | Gemini 3.1 Pro with thinking (rollout-dependent) |
-| `antigravity-gemini-3-flash` | minimal, low, medium, high | Gemini 3 Flash with thinking |
+| `antigravity-gemini-4-hydrogen` | low, medium, high, xhigh | **Primary Gemini model** — 4 thinking tiers, 1M context, 65k output |
 | `antigravity-claude-sonnet-4-6` | — | Claude Sonnet 4.6 |
 | `antigravity-claude-opus-4-6-thinking` | low, max | Claude Opus 4.6 with extended thinking |
 
@@ -506,8 +500,8 @@ If you encounter errors during a session:
 {
   "google_auth": false,
   "agents": {
-    "frontend-ui-ux-engineer": { "model": "google/antigravity-gemini-3-pro" },
-    "document-writer": { "model": "google/antigravity-gemini-3-flash" }
+    "frontend-ui-ux-engineer": { "model": "google/antigravity-gemini-4-hydrogen" },
+    "document-writer": { "model": "google/antigravity-gemini-4-hydrogen" }
   }
 }
 ```
@@ -644,9 +638,9 @@ Disable built-in auth and override agent models in `oh-my-opencode.json`:
 {
   "google_auth": false,
   "agents": {
-    "frontend-ui-ux-engineer": { "model": "google/antigravity-gemini-3-pro" },
-    "document-writer": { "model": "google/antigravity-gemini-3-flash" },
-    "multimodal-looker": { "model": "google/antigravity-gemini-3-flash" }
+    "frontend-ui-ux-engineer": { "model": "google/antigravity-gemini-4-hydrogen" },
+    "document-writer": { "model": "google/antigravity-gemini-4-hydrogen" },
+    "multimodal-looker": { "model": "google/antigravity-gemini-4-hydrogen" }
   }
 }
 ```
