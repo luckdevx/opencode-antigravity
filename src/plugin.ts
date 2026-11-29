@@ -251,7 +251,6 @@ export const createAntigravityPlugin =
 
     // Event handler for session recovery
     const eventHandler = async (input: { event: { type: string; properties?: unknown } }) => {
-
       // Track if this is a child session (subagent, background task)
       // This is used to filter toasts based on toast_scope config
       if (input.event.type === "session.created") {
