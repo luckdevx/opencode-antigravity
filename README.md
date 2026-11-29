@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Enable Opencode to authenticate against **Antigravity** (Google's IDE) via OAuth so you can use Antigravity rate limits and access models like `gemini-3.8-flash`, `gemini-3.1-pro` and `claude-opus-4-6-thinking` with your Google credentials.
+Enable Opencode to authenticate against **Antigravity** (Google's IDE) via OAuth so you can use Antigravity rate limits and access **`antigravity-gemini-4-hydrogen`** (and Claude / GPT-OSS models) with your Google credentials.
 
 ## Features
 
@@ -25,14 +25,13 @@ When configured:
 - **Quota display** (`opencode auth login` → Check quotas) only shows quota for non-hidden models
 - Both views stay **consistent** — no more confusion from models that appear but fail on invocation
 
-### New Models Added
+### Supported Models
 
 | Model | Family | Notes |
 |---|---|---|
-| `antigravity-gemini-3.8-flash` | Gemini Flash | **Newest Gemini Flash** — 3 thinking tiers (low/medium/high), each mapped to a distinct upstream model ID (requires modern client UA, handled automatically) |
-| `antigravity-gemini-3.7-flash` | Gemini Flash | Previous Gemini Flash — 3 thinking tiers (low/medium/high); upstream uses a single tiered model ID, tier sent via `thinkingLevel` |
-| `antigravity-gemini-3.6-flash` | Gemini Flash | Fast Gemini — beats 3.1 Pro on most tasks. 3 thinking tiers (low/medium/high), each mapped to a distinct upstream model ID |
-| `antigravity-gemini-3.5-flash` | Gemini Flash | 3 thinking tiers (low/medium/high), each mapped to distinct upstream model IDs |
+| `antigravity-gemini-4-hydrogen` | Gemini 4 | **Primary Gemini model** — 4 thinking tiers (`low` / `medium` / `high` / `xhigh`), 1M context, 65k output |
+| `antigravity-claude-sonnet-4-6` | Claude | Claude Sonnet 4.6 |
+| `antigravity-claude-opus-4-6-thinking` | Claude | Claude Opus 4.6 with extended thinking (`low` / `max`) |
 | `antigravity-gpt-oss-120b-medium` | GPT-OSS | Open-source OpenAI model; shares the Claude quota bucket |
 
 ### Quota Display — Shared Buckets Only
