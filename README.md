@@ -13,9 +13,7 @@ Models come from a hardcoded manifest — including deprecated ones like `gemini
 ```json
 {
   "hidden_models": [
-    "antigravity-gemini-3-pro",
-    "gemini-3-pro-preview",
-    "gemini-2.5-pro"
+    "antigravity-gpt-oss-120b-medium"
   ]
 }
 ```
@@ -105,10 +103,7 @@ The quota check shows one progress bar per **shared quota bucket**, so it's simp
    ```json
    {
      "hidden_models": [
-       "antigravity-gemini-3-pro",
-       "gemini-3-pro-preview",
-       "gemini-2.5-flash",
-       "gemini-2.5-pro"
+       "antigravity-gpt-oss-120b-medium"
      ]
    }
    ```
