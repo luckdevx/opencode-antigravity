@@ -53,9 +53,7 @@ describe("getEffectiveModelDefinitions", () => {
     expect(keys).not.toContain("gemini-2.5-flash");
     expect(keys).not.toContain("gemini-2.5-pro");
     // working ones kept
-    expect(keys).toContain("antigravity-gemini-3.1-pro");
-    expect(keys).toContain("antigravity-gemini-3-flash");
-    expect(keys).toContain("antigravity-gemini-3.5-flash");
+    expect(keys).toContain("antigravity-gemini-4-hydrogen");
     expect(keys).toContain("antigravity-gpt-oss-120b-medium");
     expect(keys).toContain("antigravity-claude-sonnet-4-6");
     expect(keys).toContain("antigravity-claude-opus-4-6-thinking");
@@ -71,9 +69,7 @@ describe("getAllowedUpstreamBases", () => {
     expect(bases!.has("gemini-2.5-flash")).toBe(false);
     expect(bases!.has("gemini-2.5-pro")).toBe(false);
     // working model bases included
-    expect(bases!.has("gemini-3.1-pro")).toBe(true);
-    expect(bases!.has("gemini-3-flash")).toBe(true);
-    expect(bases!.has("gemini-3.5-flash")).toBe(true);
+    expect(bases!.has("gemini-4-hydrogen")).toBe(true);
     expect(bases!.has("gpt-oss-120b-medium")).toBe(true);
     expect(bases!.has("claude-sonnet-4-6")).toBe(true);
     expect(bases!.has("claude-opus-4-6-thinking")).toBe(true);
@@ -113,9 +109,6 @@ describe("quota filtering with real probe data", () => {
     // Claude + Gemini 3 Pro/Flash survive
     expect(kept).toContain("claude-sonnet-4-6");
     expect(kept).toContain("claude-opus-4-6-thinking");
-    expect(kept).toContain("gemini-3.1-pro-high");
-    expect(kept).toContain("gemini-3.1-pro-low");
-    expect(kept).toContain("gemini-3-flash");
     // GPT-OSS is classified under the claude bucket and is not hidden
     expect(kept).toContain("gpt-oss-120b-medium");
     // gemini-2.5-pro is hidden, so filtered out
