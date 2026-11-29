@@ -33,6 +33,7 @@ describe("OPENCODE_MODEL_DEFINITIONS", () => {
       low: { thinkingLevel: "low" },
       medium: { thinkingLevel: "medium" },
       high: { thinkingLevel: "high" },
+      xhigh: { thinkingLevel: "xhigh" },
     });
   });
 

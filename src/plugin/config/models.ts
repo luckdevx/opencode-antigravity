@@ -1,7 +1,7 @@
 import type { ProviderModel } from "../types";
 import { getHiddenModels } from "./loader";
 
-export type ModelThinkingLevel = "minimal" | "low" | "medium" | "high";
+export type ModelThinkingLevel = "minimal" | "low" | "medium" | "high" | "xhigh";
 
 export interface ModelThinkingConfig {
   thinkingBudget: number;
@@ -47,6 +47,7 @@ export const OPENCODE_MODEL_DEFINITIONS: OpencodeModelDefinitions = {
       low: { thinkingLevel: "low" },
       medium: { thinkingLevel: "medium" },
       high: { thinkingLevel: "high" },
+      xhigh: { thinkingLevel: "xhigh" },
     },
   },
   "antigravity-claude-sonnet-4-6": {
